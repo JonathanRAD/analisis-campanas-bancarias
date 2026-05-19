@@ -28,11 +28,15 @@ analisis-campanas-bancarias/
 │   └── 05_tendencias_campana.sql     # Tendencias temporales
 │
 ├── outputs/                       # Archivos exportados (Power BI ready)
+│   ├── images/                       # Visualizaciones para README
+│   │   ├── tendencia_mensual.png
+│   │   ├── distribucion_edades.png
+│   │   ├── kpis_segmentos.png
+│   │   └── indicadores_economicos.png
 │   ├── datos_limpios_powerbi.csv     # Dataset limpio completo
 │   ├── kpis_generales.xlsx           # Tabla de KPIs principales
 │   ├── segmentos_clientes.xlsx       # Análisis por segmentos
-│   ├── tendencias_mensuales.csv      # Serie temporal
-│   └── *.png                         # Visualizaciones generadas
+│   └── tendencias_mensuales.csv      # Serie temporal
 │
 ├── docs/                          # Documentación del proceso
 │   └── process_flow.md               # Flujo del proceso (estilo Bizagi/BPMN)
@@ -103,18 +107,50 @@ jupyter nbconvert --to notebook --execute notebooks/analisis_campanas_bancarias.
 
 ### KPIs de la Campaña
 
-| KPI | Valor |
-|-----|-------|
-| Total clientes contactados | 41,188 |
-| Tasa de conversión | ~11.3% |
-| Duración promedio de llamada | ~258 seg |
-| Contactos promedio por cliente | ~2.57 |
+| KPI | Valor | Interpretación |
+|-----|-------|----------------|
+| **Total Clientes Contactados** | 41,188 | Universo total de la campaña |
+| **Tasa de Conversión** | 11.27% | De cada 100 contactados, ~11 aceptaron |
+| **Duración Promedio de Llamada** | 258.3 seg (~4.3 min) | Llamadas exitosas tienden a ser más largas |
+| **Contactos Promedio por Cliente** | 2.57 | Esfuerzo comercial por conversión |
 
-### Visualizaciones Generadas
-1. **Tendencia Mensual** - Evolución de contactos y tasa de conversión por mes
-2. **Distribución de Edades** - Comparación demográfica entre convertidos y no convertidos
-3. **Tabla de KPIs por Segmento** - Desglose por tipo de trabajo
-4. **Indicadores Económicos** - Relación Euribor vs conversión + mapa de correlaciones
+---
+
+## Resultados Visuales
+
+### Tendencia Mensual de Conversión
+Evolución de contactos realizados y tasa de conversión a lo largo de los meses de campaña. Se identifican los períodos de mayor efectividad comercial.
+
+![Tendencia Mensual](outputs/images/tendencia_mensual.png)
+
+> **Insight:** Los meses de marzo, septiembre, octubre y diciembre muestran las tasas de conversión más altas (>30%), mientras que mayo concentra el mayor volumen de contactos pero con la menor efectividad.
+
+---
+
+### Distribución de Edades
+Comparación de la distribución demográfica entre clientes que aceptaron el depósito y los que no. Permite definir el perfil del cliente ideal.
+
+![Distribución de Edades](outputs/images/distribucion_edades.png)
+
+> **Insight:** Los clientes más jóvenes (18-25) y mayores (65+) presentan mayor proporción de aceptación. Las llamadas con resultado positivo tienden a ser significativamente más largas.
+
+---
+
+### KPIs por Segmento Laboral
+Tabla resumen con métricas clave desglosadas por tipo de trabajo. Colores indican nivel de conversión (verde = alto, rojo = bajo).
+
+![KPIs por Segmento](outputs/images/kpis_segmentos.png)
+
+> **Insight:** Estudiantes y jubilados tienen tasas de conversión superiores al 25%, mientras que trabajadores de servicios básicos (blue-collar) presentan la más baja (~7%).
+
+---
+
+### Indicadores Económicos
+Relación entre el contexto macroeconómico (tasa Euribor 3M) y la efectividad de la campaña, junto con el mapa de correlaciones entre variables numéricas.
+
+![Indicadores Económicos](outputs/images/indicadores_economicos.png)
+
+> **Insight:** A menor tasa Euribor, mayor tasa de conversión. En entornos de tasas bajas, los clientes buscan activamente mejores rendimientos en depósitos a plazo fijo.
 
 ---
 
